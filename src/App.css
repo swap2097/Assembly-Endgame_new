@@ -1,0 +1,189 @@
+/* ---------- Global Styles ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1a1a40, #28285a);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+main {
+  text-align: center;
+  max-width: 700px;
+  width: 100%;
+}
+
+/* ---------- Header ---------- */
+header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+  color: #ffd700;
+}
+
+header p {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+}
+
+/* ---------- Game Status ---------- */
+.game-status {
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+
+.game-status.won h1 {
+  color: #00ff99;
+}
+
+.game-status.lost h2 {
+  color: #ff4d4d;
+}
+
+/* ---------- Language Chips ---------- */
+.language-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.chip {
+  padding: 0.4rem 0.8rem;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  transition: transform 0.2s ease, opacity 0.3s ease;
+}
+
+.chip.loss {
+  opacity: 0.3;
+  transform: scale(0.9);
+}
+
+/* ---------- Word Section ---------- */
+/* ---------- Word Section ---------- */
+.word {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1.5rem 0;
+}
+
+.word span {
+  width: 45px;
+  height: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+  font-weight: 600;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+/* when letter is revealed (correct guess or loss) */
+.word span:not(:empty) {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: #ffd700;
+  color: #fff;
+}
+
+/* missed letters (when game lost) */
+.missed-letter {
+  color: #ff4d4d;
+  border-color: #ff4d4d;
+}
+
+/* smaller boxes on mobile */
+@media (max-width: 600px) {
+  .word span {
+    width: 35px;
+    height: 45px;
+    font-size: 1.4rem;
+  }
+}
+
+/* ---------- Keyboard ---------- */
+.keyboard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.keyboard button {
+  background: #444;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.keyboard button:hover:not(:disabled) {
+  background: #666;
+  transform: translateY(-2px);
+}
+
+.keyboard button.correct {
+  background: #28a745;
+  color: white;
+}
+
+.keyboard button.wrong {
+  background: #dc3545;
+  color: white;
+}
+
+.keyboard button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- New Game Button ---------- */
+.new-game {
+  background: #00bcd4;
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.6rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.new-game:hover {
+  background: #0097a7;
+  transform: translateY(-2px);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .keyboard button {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .word {
+    font-size: 1.5rem;
+  }
+}
